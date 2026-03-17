@@ -194,17 +194,14 @@ type GetMessageOptions = {
 };
 
 export async function getVersionPrBody({
-  hasPublishScript,
   preState,
   changedPackagesInfo,
   prBodyMaxCharacters,
   branch,
 }: GetMessageOptions) {
-  let messageHeader = `This PR was opened by the [Changesets release](https://github.com/changesets/action) GitHub action. When you're ready to do a release, you can merge this and ${
-    hasPublishScript
-      ? `the packages will be published to npm automatically`
-      : `publish to npm yourself or [setup this action to publish automatically](https://github.com/changesets/action#with-publishing)`
-  }. If you're not ready to do a release yet, that's fine, whenever you add more changesets to ${branch}, this PR will be updated.
+let messageHeader = `📦 A delivery is ready to be shipped!
+
+This letter has been prepared by [Changesets](https://github.com/changesets/action) and is waiting to be delivered to \`main\`. Once you're ready, simply merge this PR and the changes will go live on one.dao.as 🚚. If you're not ready yet, no worries – this letter will be updated automatically whenever new changesets are added to \`${branch}\`.
 `;
   let messagePrestate = !!preState
     ? `⚠️⚠️⚠️⚠️⚠️⚠️
@@ -214,7 +211,7 @@ export async function getVersionPrBody({
 ⚠️⚠️⚠️⚠️⚠️⚠️
 `
     : "";
-  let messageReleasesHeading = `# Releases`;
+  let messageReleasesHeading = `# 📬 Packages ready for delivery`;
 
   let fullMessage = [
     messageHeader,
