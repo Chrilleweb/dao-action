@@ -201,7 +201,11 @@ export async function getVersionPrBody({
 }: GetMessageOptions) {
 let messageHeader = `📦 A delivery is ready to be shipped!
 
-This letter has been prepared by [Changesets](https://github.com/changesets/action) and is waiting to be delivered to \`main\`. Once you're ready, simply merge this PR and the changes will go live on one.dao.as 🚚. If you're not ready yet, no worries – this letter will be updated automatically whenever new changesets are added to \`${branch}\`.
+This release PR has been prepared by [Changesets](https://github.com/changesets/action) and is ready to be merged into \`main\`.
+
+When merged, only released **apps** (for example \`finance\`, \`authentication\`, \`administration\`, and \`sales\`) will be built and deployed. Changes in shared **packages** are included here for versioning and changelog documentation, but they do not get deployed on their own.
+
+Once merged, the relevant app changes will go live on one.dao.as 🚚. If you're not ready yet, this PR will continue to update automatically whenever new changesets are added to \`${branch}\`.
 `;
   let messagePrestate = !!preState
     ? `⚠️⚠️⚠️⚠️⚠️⚠️
@@ -211,7 +215,7 @@ This letter has been prepared by [Changesets](https://github.com/changesets/acti
 ⚠️⚠️⚠️⚠️⚠️⚠️
 `
     : "";
-  let messageReleasesHeading = `# 📬 Packages ready for delivery`;
+  let messageReleasesHeading = `# 📬 Ready for delivery !`;
 
   let fullMessage = [
     messageHeader,
